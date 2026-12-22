@@ -1,0 +1,247 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company search · FileSure</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#36251f;--muted:#716861;--line:#e3ddd5;--rust:#864621;--warm:#f8f5ef}
+body{margin:0;color:var(--ink);font:15px/1.45 "Trebuchet MS",Arial,sans-serif;background:#fffefa}
+button,input,select{font:inherit;color:inherit;min-width:0}button,select{cursor:pointer}button{background:none;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover{color:var(--rust)}button:disabled{opacity:.35;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c38849;outline-offset:2px}svg{width:18px;height:18px;flex:none;vertical-align:middle}h1,h2,h3,p{margin:0} [hidden]{display:none!important}
+.wrap{max-width:1220px;width:90%;margin:auto}header{background:white;border-bottom:1px solid var(--line)}nav,.flex,.tools,.right{display:flex;align-items:center;gap:16px}nav,.tools{justify-content:space-between}nav{height:72px}
+.brand{font-size:26px;font-weight:bold;letter-spacing:-1.3px;gap:9px}.brand svg{width:34px;height:36px}.right{gap:24px;font-size:14px}.line{height:22px;width:1px;background:var(--line)}#saved[aria-pressed=true]{color:var(--rust);font-weight:bold}
+.hero{background:linear-gradient(105deg,#f9f6f0,#f4ede2);border-bottom:1px solid #e4dbce;position:relative;overflow:hidden}
+#art{position:absolute;right:0;top:0;height:100%;width:53%;color:#926c45;opacity:.42;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 53%)}
+.hero .wrap{position:relative;padding:42px 0 32px}h1{font-size:clamp(34px,3.2vw,46px);letter-spacing:-1.6px;line-height:1.15}
+.intro{color:#695c50;margin-top:9px;font-size:16px}
+form{margin:26px 0 14px;display:flex;align-items:center;background:white;border:1px solid #cdbda9;border-radius:4px;padding:6px;box-shadow:0 3px 10px #51351909;gap:12px}
+form:focus-within{border-color:#815534;box-shadow:0 0 0 3px #91623920}form>svg{margin-left:12px;width:22px;height:22px;color:#715c4d}#q{flex:1;border:0;outline:0;background:none;font-size:17px;height:44px}#q::-webkit-search-cancel-button{display:none}#q::placeholder{color:#8b827a}
+.primary{background:#41281e;color:white;font-weight:bold;min-height:46px;padding:0 32px;border-radius:3px;font-size:16px}.primary:hover{background:#603c2c;color:white}
+.filters{display:grid;grid-template-columns:1fr 1fr 1.07fr 1.3fr auto;gap:12px;align-items:center}
+.pick,.outline{display:flex;align-items:center;position:relative;border:1px solid #d9cec0;border-radius:3px;background:white;min-height:44px}
+.pick svg{position:absolute;left:13px;pointer-events:none;color:#735e4d;width:17px}.pick:after{content:'';width:6px;height:6px;border:solid #604c3d;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);position:absolute;right:15px;top:16px;pointer-events:none}
+select{background:transparent;border:0;width:100%;appearance:none;padding:0 31px 0 39px;height:42px;font-size:14px;text-overflow:ellipsis}
+.pick:has(select.active){border-color:#9b6c47;background:#fff9ed}#reset{font-size:14px;padding:10px 4px;font-weight:bold;color:#724226}
+#custom,#fixes{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;font-size:14px}#custom input{padding:10px;border:1px solid #cdbda9;border-radius:3px;width:160px}#fixes:empty{display:none}#fixes button,.link{color:#84441e;text-decoration:underline;text-underline-offset:3px}
+main{padding:31px 0 0}.tools{margin-bottom:17px;flex-wrap:wrap}h2{font-size:23px;letter-spacing:-.65px}#count{font-size:14px;color:#77675a;font-weight:normal;letter-spacing:0;margin-left:8px}.outline{padding:0 14px;font-size:14px;min-height:38px}#sort{width:auto;height:36px;padding-left:36px}.sort{min-height:38px}.sort:after{top:13px}.tools .flex{gap:10px}
+.sheet{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:white}
+.entry,.heads{display:grid;grid-template-columns:minmax(0,2.65fr) 1.05fr 1.17fr 1fr 1fr 34px;gap:14px;align-items:center;padding:0 22px}
+.heads{min-height:44px;background:#f5f2ed;color:#695c50;font-size:12px;font-weight:bold;letter-spacing:.25px}
+.entry{border-top:1px solid #ede8e2;min-height:87px;padding-block:17px;font-size:14px;cursor:pointer}
+.entry:hover{background:#fcfaf6}.company{display:flex;align-items:flex-start;gap:13px;min-width:0}.initial{width:39px;height:39px;border-radius:4px;display:grid;place-items:center;font-size:14px;font-weight:bold;flex:none;margin-top:2px}
+.name{font-size:15px;text-align:left;font-weight:bold;line-height:1.35;display:block;overflow-wrap:anywhere}.name:hover{text-decoration:underline}
+code,small{display:block;font:12.5px/1.5 "Trebuchet MS",Arial,sans-serif;color:var(--muted);margin-top:4px}code{letter-spacing:.45px;overflow-wrap:anywhere}
+.status{font-size:12px;font-weight:bold;display:inline-flex;align-items:center;gap:6px;background:var(--bg);color:var(--fg);width:fit-content;padding:4px 8px;border-radius:3px;line-height:1.4}.status:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.money,.moneyhead{text-align:right;font-variant-numeric:tabular-nums}.save{width:34px;height:36px;color:#847468}.saved{color:#8c4f27}.saved svg{fill:currentColor}
+mark{background:#ffe39c;color:inherit}.pager{display:flex;justify-content:space-between;align-items:center;padding:20px 0;color:var(--muted);font-size:14px}.pager .flex{gap:9px}.pager button{width:36px;height:36px;border:1px solid var(--line);background:white;border-radius:3px}
+footer{border-top:1px solid var(--line);padding:18px 0 32px;color:var(--muted);font-size:13px}
+#empty{text-align:center;padding:46px 16px}#empty>svg{width:32px;height:32px;color:#996e47;margin-bottom:12px}#empty p{color:var(--muted);margin:8px auto 16px;max-width:510px}#empty button{margin:5px}#empty .outline{display:inline-flex}
+dialog{color:inherit;width:min(510px,94%);border:none;padding:28px;border-radius:5px;box-shadow:0 15px 50px #25160833}dialog::backdrop{background:#281a1270}dialog p{margin:12px 0}dialog h2{padding-right:26px}#close{position:absolute;right:14px;top:14px;width:32px;height:32px}dl{display:grid;grid-template-columns:1fr 1.6fr;gap:16px 10px;padding-block:18px;border-block:1px solid var(--line)}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}#notice{font-size:14px;color:#745337;margin-bottom:12px}
+@media(max-width:1000px){.wrap{width:94%}.entry,.heads{padding-inline:13px;gap:10px;grid-template-columns:2.3fr 1fr 1.15fr 1fr 1fr 30px}.filters{gap:7px}.initial{display:none}.pick svg{display:none}select,#sort{padding-left:11px}.entry{font-size:13px}}
+@media(max-width:800px){.wrap{width:91%}nav{height:62px}.brand{font-size:23px}.brand svg{width:29px}.right{gap:13px}.helpword,.line,.heads,.intro,#art{display:none}.hero .wrap{padding:25px 0 20px}h1{font-size:31px}form{margin:18px 0 10px;padding:4px;gap:6px}form>svg{width:18px;margin-left:6px}#q{font-size:16px;height:40px}.primary{font-size:14px;padding:0 14px;min-height:40px}.filters{grid-template-columns:1fr 1fr;gap:8px}.pick{min-width:0}#reset{grid-column:1/-1;justify-self:end;padding:4px}#reset:disabled{display:none}#custom label{width:100%;display:flex;justify-content:space-between;align-items:center}main{padding-top:22px}.tools{gap:12px;margin-bottom:12px}h2{font-size:20px}.tools .flex{gap:7px}.outline{padding:0 10px}.entry{position:relative;grid-template-columns:1fr 1fr;gap:14px 8px;padding:18px 16px;font-size:14px}.entry:first-child{border:0}.company{grid-column:1/-1;padding-right:29px;gap:10px}.initial{display:grid;width:33px;height:33px;font-size:12px}.save{position:absolute;right:7px;top:10px}.status{justify-self:end}.money:before,.date:before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);margin-bottom:2px}.date,.money{border-top:1px solid #eee8e0;padding-top:10px}.pager{font-size:12px}.pager .flex{gap:5px}.name{font-size:16px}code{font-size:12px;letter-spacing:0}.sort{min-width:0}.tools .flex{width:100%;justify-content:space-between}#sort{height:38px}.right button{min-height:40px}#help{width:32px}.entry{border-top:4px solid #f3eee7}}
+.pick{min-width:0}#clear{width:32px;height:35px;flex-shrink:0}#fixes button{overflow-wrap:anywhere;text-align:left;max-width:100%}
+@media(max-width:800px){.intro{display:block;font-size:14px;margin-top:6px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.entry{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .sort{max-width:55%}#sort{width:100%}#export{flex-shrink:0}.save{width:40px;height:42px}.controls{min-width:0}#reset{min-height:36px}.pager button{width:40px;height:40px}}
+@media(max-width:380px){.primary{padding:0 10px}form>svg{display:none}#q{padding-left:7px}.initial{display:none}.right{gap:8px}.sort select{font-size:13px}#custom input{width:130px}}
+select,select option{color-scheme:light;color-scheme:only light}
+select option{background-color:#fff;color:#36251f}
+select option:checked{background-color:#41281e;color:#fff}
+@media(forced-colors:active){select option{background:Canvas;color:CanvasText}select option:checked{background:Highlight;color:HighlightText}}
+</style></head>
+<body><header><nav class="wrap"><button class="brand" id="home" aria-label="FileSure home"><svg viewBox="0 0 34 36" fill="currentColor" aria-hidden="true"><path d="M2 2H32L26 9H9V32L2 35Z"/><path d="M12 12H26L20 19H12Z" fill="#ac6d3c"/><path d="M12 22H19L12 30Z"/></svg>FileSure</button><div class="right"><button id="saved" aria-pressed="false"><i data-i="bookmark"></i><span id="savedLabel">Saved</span></button><span class="line"></span><button id="help" aria-label="Search help"><i data-i="help"></i><span class="helpword">Search help</span></button></div></nav></header>
+<div class="hero"><svg id="art" viewBox="0 0 650 290" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"></svg>
+<div class="wrap"><h1>Company search</h1><p class="intro">Find companies by registered name, former name, CIN or state.</p>
+<form id="form" role="search"><i data-i="search"></i><input type="search" id="q" aria-label="Search by company name, former name, CIN or state" placeholder="Search by company name, former name, CIN or state" autocomplete="off"><button type="button" id="clear" hidden aria-label="Clear search"><i data-i="close"></i></button><button class="primary">Search</button></form>
+<div class="filters"><label class="pick"><i data-i="pin"></i><select id="state" aria-label="State"><option value="">All states</option></select></label>
+<label class="pick"><i data-i="activity"></i><select id="status" aria-label="Status"><option value="">All statuses</option></select></label>
+<label class="pick"><i data-i="calendar"></i><select id="year" aria-label="Incorporation year"><option value="">Incorporation year</option></select></label>
+<label class="pick"><i data-i="rupee"></i>
+<select id="preset" aria-label="Paid-up capital range">
+<option value="">Paid-up capital</option>
+<option value="0,500000">Up to ₹5 lakh</option>
+<option value="500001,1000000">Over ₹5 lakh to ₹10 lakh</option>
+<option value="1000001,2500000">Over ₹10 lakh to ₹25 lakh</option>
+<option value="2500001,5000000">Over ₹25 lakh to ₹50 lakh</option>
+<option value="5000001,10000000">Over ₹50 lakh to ₹1 crore</option>
+<option value="10000001,20000000">Over ₹1 crore to ₹2 crore</option>
+<option value="20000001,30000000">Over ₹2 crore to ₹3 crore</option>
+<option value="30000001,40000000">Over ₹3 crore to ₹4 crore</option>
+<option value="40000001,">Over ₹4 crore</option>
+<option value="custom">Custom amount or range</option>
+</select></label><button id="reset"><i data-i="reset"></i>Reset</button></div>
+<div id="custom" hidden><label>Minimum ₹ <input id="minimum" type="number" min="0" placeholder="No minimum"></label><label>Maximum ₹ <input id="maximum" type="number" min="0" placeholder="No maximum"></label><small id="range"></small></div><div id="fixes"></div></div></div>
+<main class="wrap"><div class="tools"><h2 aria-live="polite"><span id="title"></span><span id="count"></span></h2><div class="flex"><label class="pick sort"><i data-i="sort"></i><select aria-label="Sort companies" id="sort"><option value="">Relevance</option><option value="az">Name A–Z</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Capital high to low</option><option value="low">Capital low to high</option></select></label><button class="outline" id="export"><i data-i="download"></i>Export CSV</button></div></div>
+<p id="notice" hidden></p><div class="sheet"><div class="heads" id="heads"><span>Company name &amp; CIN</span><span>State</span><span>Status</span><span>Incorporated</span><span class="moneyhead">Paid-up capital</span><span></span></div><div id="list"></div><div id="empty" hidden></div></div>
+<div class="pager" id="pager"><span id="bounds"></span><div class="flex"><button id="prev" aria-label="Previous page"><i data-i="left"></i></button><span id="page"></span><button id="next" aria-label="Next page"><i data-i="right"></i></button></div></div>
+<footer>Demo directory · 600 fictional companies</footer></main>
+<dialog id="modal" aria-labelledby="modalTitle"><button id="close" aria-label="Close"><i data-i="close"></i></button><div id="detail"></div></dialog>
+<script>
+/*ENGINE*/
+const rows=/*DATA*/;
+const search=createSearch(rows), $=id=>document.getElementById(id),fields=['state','status','year'];
+const currency=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+function node(tag,value,parent){const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
+// Highlight literal spans only. Map compact matches back to the source text.
+function highlighter(query){
+ const compact=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+ const words=query.toLowerCase().match(/[a-z0-9]+/g)||[];
+ const terms=[...new Set([compact(query),...words])].filter(w=>w.length>=2);
+ return function draw(tag,text,parent,label=''){
+   const el=node(tag,label,parent);
+   const positions=[], lit=new Set();
+   for(let i=0;i<text.length;i++)if(/[a-z0-9]/i.test(text[i]))positions.push(i);
+   const flat=compact(text);
+   for(const term of terms){
+     for(let start=flat.indexOf(term);start!==-1;start=flat.indexOf(term,start+1))
+       for(let j=start;j<start+term.length;j++)lit.add(positions[j]);
+   }
+   for(let a=0,b;a<text.length;a=b){
+     b=a+1;
+     while(b<text.length&&lit.has(a)===lit.has(b))b++;
+     node(lit.has(a)?'mark':'span',text.slice(a,b),el);
+   }
+ }
+}
+const icons={search:'M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',bookmark:'M6 3h12v18l-6-4-6 4z',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2.2Q12 12 12 14 M12 17h.1',pin:'M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',activity:'M2 12h5l3-8 4 16 3-8h5',calendar:'M3 5h18v16H3zM7 3v5m10-5v5M3 11h18',rupee:'M5 4h14M5 9h14M7 4q13 0 5 9H6l9 8',reset:'M3 5v6h6M3 11a9 9 0 1 1 2 7',sort:'M7 20V4L3 8m4-4 4 4m6-4v16l-4-4m4 4 4-4',download:'M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6',close:'M6 6l12 12M18 6 6 18',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7'};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+icons[k]+'"/></svg>';
+document.querySelectorAll('[data-i]').forEach(x=>x.outerHTML=icon(x.dataset.i));
+// Architectural linework
+let art='<g stroke="currentColor" fill="none" stroke-width=".95" transform="translate(148 7)"><path d="M0 110L228 9l229 101H0v5h457v-5m-447 5v12h437v-12M5 127h447v6H5z M22 104L228 15l207 89z M51 99l177-76 178 76z"/>';
+for(let i=0;i<6;i++)art+='<circle cx="228" cy="68" r="'+(18+i*1.5)+'"/>';
+for(let i=0;i<28;i++)art+='<path transform="rotate('+i*360/28+' 228 68)" d="M228 52v10"/>';
+for(let i=0;i<70;i++)art+='<path d="M'+(16+i*6.1)+' 116v7h3v-7"/>';
+for(let i=0;i<8;i++){
+ art+='<g transform="translate('+(20+i*54)+' 134)"><path d="M0 0h39v5H0z M4 5q-2 10 4 14v3h23v-3q6-4 4-14M6 15h27M8 19h23M8 22L5 166M31 22l3 144"/>';
+ for(let j=0;j<7;j++)art+='<path d="M'+(10+j*3)+' 25v135"/>';
+ art+='</g>';
+}
+$('art').innerHTML=art+'</g>';
+const per=12,cin=r=>r.company_number,query=$('q'),money=n=>currency.format(n);
+const date=s=>new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+let saved=new Set(),only=false,page=0,items=[],timer,alternative=false,persistent=true;
+try{saved=new Set(JSON.parse(localStorage.getItem('fs-directory')||'[]'))}catch{persistent=false}
+const action=(label,fn,el,cls='link')=>{const b=node('button',label,el);b.className=cls;b.onclick=fn;return b};
+function describe(title){const d=$('detail');d.replaceChildren();node('h2',title,d).id='modalTitle';$('modal').showModal();return d}
+$('close').onclick=()=>$('modal').close();
+$('help').onclick=()=>{
+ const d=describe('Search help');
+ for(const t of ['Enter a company name, former name, state or CIN. Try “Manthan Telangana” or part of a word like “desh”.','Use at least four characters for part of a CIN. Check the complete CIN before choosing between similar companies.','Custom capital limits include both endpoints. Enter the same amount twice to search for an exact value.','Bookmarks are stored in this browser when local storage is available. Export CSV includes all pages of the current results.'])node('p',t,d);
+};
+function details(r){
+ const d=describe(r.name),dl=node('dl','',d);
+ for(const [k,v] of [['CIN',cin(r)],['Former name',r.old_name],['State',r.state],['Status',r.status],['Incorporated',date(r.incorporated)],['Paid-up capital',money(r.paid_up_capital_inr)],['Match',query.value.trim()&&r.reason]])if(v){node('dt',k,dl);node('dd',v,dl)}
+ action(saved.has(cin(r))?'Remove from saved':'Save company',()=>{$('modal').close();toggle(r)},d,'outline');
+}
+function toggle(r){
+ const id=cin(r);if(saved.has(id))saved.delete(id);else saved.add(id);
+ try{localStorage.setItem('fs-directory',JSON.stringify([...saved]))}catch{persistent=false}
+ render(false);
+}
+const tones=[['#ede2d5','#80522e'],['#dcece7','#295d54'],['#e5e7f4','#505783'],['#f5e3df','#904d42'],['#e7ebd9','#596b36']];
+const statuses={'Active':['#e6f4eb','#226344'],'Strike Off':['#fbe9e6','#a13d35'],'Amalgamated':['#e8eef9','#345489'],'Under Liquidation':['#fff1d8','#905511']};
+function paint(){
+ const draw=highlighter(query.value.trim().slice(0,100)),list=$('list');list.replaceChildren();
+ const pages=Math.ceil(items.length/per);page=Math.max(0,Math.min(page,pages-1));
+ const start=page*per;
+ for(const r of items.slice(start,start+per)){
+   const row=node('article','',list);row.className='entry';
+   const cell=node('div','',row);cell.className='company';
+   const badge=node('span',r.name.split(' ').slice(0,2).map(w=>w[0]).join(''),cell);badge.className='initial';badge.setAttribute('aria-hidden','true');
+   [badge.style.background,badge.style.color]=tones[Number(cin(r).slice(-5))%tones.length];
+   const info=node('div','',cell);info.style.minWidth='0';
+   const b=action('',()=>details(r),info,'name');draw('span',r.name,b);draw('code',cin(r),info);
+   if(r.old_name)draw('small',r.old_name,info,'Formerly ');
+   if(query.value.trim()&&(r.field==='old_name'||['Similar spelling','Initials','Only some words match','CIN differs by one edit'].includes(r.reason)))
+    node('small',r.field==='old_name'?'Matched former name':r.reason,info);
+   draw('span',r.state,row);
+   const st=node('span',r.status,row);st.className='status';const [bg,fg]=statuses[r.status];st.style.setProperty('--bg',bg);st.style.setProperty('--fg',fg);
+   for(const [val,cls,label] of [[date(r.incorporated),'date','Incorporated'],[money(r.paid_up_capital_inr),'money','Paid-up capital']]){
+     const field=node('span',val,row);field.className=cls;field.dataset.label=label;
+   }
+   const on=saved.has(cin(r)),save=action('',()=>toggle(r),row,'save'+(on?' saved':''));
+   save.innerHTML=icon('bookmark');save.title=(on?'Unsave ':'Save ')+r.name;save.setAttribute('aria-label',save.title);save.setAttribute('aria-pressed',on);
+   row.onclick=e=>{if(!e.target.closest('button')&&!window.getSelection().toString())details(r)};
+ }
+ $('bounds').textContent=(start+1)+'–'+Math.min(start+per,items.length)+' of '+items.length;
+ $('page').textContent='Page '+(page+1)+' of '+pages;
+ $('prev').disabled=!page;$('next').disabled=page>=pages-1;
+}
+function render(fresh=true){
+ clearTimeout(timer);
+ if(fresh){page=0;alternative=false}
+ const raw=query.value.trim(),f=Object.fromEntries(fields.map(k=>[k,$(k).value]));
+ const invalid=['minimum','maximum'].some(k=>!$(k).validity.valid);
+ const reversed=f.minimum&&f.maximum&&+f.minimum>+f.maximum;
+ const error=raw.length>100?'Search is limited to 100 characters. Shorten the name or enter the CIN.':invalid?'Enter whole rupees, zero or higher.':reversed?'The minimum capital exceeds the maximum. Change either amount.':'';
+ $('clear').hidden=!query.value;
+ $('savedLabel').textContent='Saved'+(saved.size?' ('+saved.size+')':'');
+ $('saved').setAttribute('aria-pressed',only);
+ $('custom').hidden=$('preset').value!=='custom';
+ $('range').textContent=invalid?'':[f.minimum&&'From '+money(f.minimum),f.maximum&&'Up to '+money(f.maximum)].filter(Boolean).join(' · ');
+ $('reset').disabled=!query.value&&!Object.values(f).some(Boolean)&&!$('preset').value&&!invalid;
+ for(const k of ['state','status','year','preset'])$(k).classList.toggle('active',!!$(k).value);
+ const result=error?{results:[],suggestions:[],fixes:[],recovery:[]}:search(raw,f);
+ const scope=a=>only?a.filter(r=>saved.has(cin(r))):a;
+ const fixes=$('fixes');fixes.replaceChildren();
+ if(result.fixes.length&&!alternative){
+   node('b','Did you mean?',fixes);
+   for(const fix of result.fixes.slice(0,3))action(fix,()=>{query.value=fix;render()},fixes);
+ }
+ items=scope(alternative?result.suggestions:result.results);
+ const order=$('sort').value;
+ if(order)items.sort((a,b)=>order==='az'?a.name.localeCompare(b.name):order==='new'?b.incorporated.localeCompare(a.incorporated):order==='old'?a.incorporated.localeCompare(b.incorporated):(order==='high'?-1:1)*(a.paid_up_capital_inr-b.paid_up_capital_inr));
+ const empty=$('empty'),none=!items.length;
+ $('title').textContent=alternative?'Possible alternatives':only?'Saved companies':raw?'Search results':Object.values(f).some(Boolean)?'Filtered companies':'All companies';
+ $('count').textContent='('+items.length+')';
+ $('heads').hidden=$('pager').hidden=$('export').disabled=none;empty.hidden=!none;
+ const notice=$('notice');notice.replaceChildren();
+ if(alternative)action('← Back to original search',()=>render(),notice);
+ else if(raw&&result.ambiguous&&!none&&items.length>1)node('span','Several companies match. Compare CIN, state and incorporation date.',notice);
+ if(!persistent)node('span',' Bookmarks are available for this session only.',notice);
+ notice.hidden=!notice.textContent;
+ if(none){
+   empty.innerHTML=icon('search');
+   const noSaved=only&&!saved.size;
+   node('h3',error?'Check your input':noSaved?'No saved companies yet':only?'No matches in saved companies':'No matching companies',empty);
+   node('p',error||(noSaved?'Use the bookmark beside a company to save it here.':only?'Search the full directory or change your filters.':result.hint||'Try fewer words or clear a filter.'),empty);
+   if(only)action('Browse all companies',()=>{only=false;render()},empty,'outline');
+   if(!only&&!error)for(const {remove,count} of result.recovery){
+     const label=({queryState:'typed state',all:'all filters',minimum:'minimum capital',maximum:'maximum capital'})[remove]||remove;
+     action('Clear '+label+' ('+count+')',()=>{
+       if(['queryState','all'].includes(remove))query.value=result.remaining;
+       for(const k of fields)if(remove===k||remove==='all')$(k).value='';
+       if(['minimum','maximum','all'].includes(remove))$('preset').value=$('minimum').value||$('maximum').value?'custom':'';
+       render();
+     },empty,'outline');
+   }
+   if(!alternative&&scope(result.suggestions).length)action('See possible alternatives ('+scope(result.suggestions).length+')',()=>{alternative=true;render(false)},empty,'outline');
+   if(!$('reset').disabled)action('Reset search',reset,empty);
+ }
+ paint();
+}
+for(const k of fields){
+ const values=[...new Set(rows.map(r=>k==='year'?r.incorporated.slice(0,4):r[k]))].sort();
+ if(k==='year')values.reverse();
+ values.forEach(x=>$(k).add(new Option(x,x)));$(k).onchange=()=>render();
+}
+fields.push('minimum','maximum');
+$('preset').onchange=()=>{
+ const custom=$('preset').value==='custom';
+ const [a='',b='']=custom?[]:$('preset').value.split(',');
+ $('minimum').value=a;$('maximum').value=b;render();if(custom)$('minimum').focus();
+};
+for(const id of ['minimum','maximum'])$(id).oninput=()=>render();
+function reset(){for(const k of [...fields,'preset','sort','q'])$(k).value='';render()}
+$('home').onclick=()=>{only=false;reset()};
+$('reset').onclick=reset;
+$('saved').onclick=()=>{only=!only;reset()};
+$('clear').onclick=()=>{query.value='';query.focus();render()};
+query.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>render(),90)};
+$('form').onsubmit=e=>{e.preventDefault();render();query.blur()};
+$('sort').onchange=()=>{page=0;render(false)};
+for(const key of ['prev','next'])$(key).onclick=()=>{page+=key==='prev'?-1:1;paint();document.querySelector('main').scrollIntoView()};
+$('export').onclick=()=>{
+ const keys=Object.keys(rows[0]);
+ const csv=[keys.join(','),...items.map(r=>keys.map(k=>'"'+String(r[k]).replaceAll('"','""')+'"').join(','))].join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='companies.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+const mobile=matchMedia('(max-width:800px)');
+function resize(){query.placeholder=mobile.matches?'Name, CIN or state':'Search by company name, former name, CIN or state'}
+mobile.addEventListener('change',resize);resize();render();
+</script></body></html>
