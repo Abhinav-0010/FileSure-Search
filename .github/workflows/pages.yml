@@ -1,15 +1,18 @@
 name: Publish FileSure Search
 
+# Publish on a push to main or a manual run from the Actions tab.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+# Read the source and let the deployment job authenticate with GitHub Pages.
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# Let an active deployment finish before starting another one.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -21,16 +24,20 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Check out the exact commit that triggered this run.
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      # Stop before publishing if the engine or simulated interface tests fail.
       - name: Build and test the standalone page
         run: |
           python3 build.py
           node tests.js
           node smoke.js
+          # Serve the versioned HTML as the homepage without committing a duplicate file.
           mkdir _site
           cp FileSure-Search-v5.1.html _site/index.html
+      # Upload only the finished page, then publish it at the repository's Pages URL.
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
